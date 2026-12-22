@@ -1,17 +1,25 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Lenis from "lenis";
 
 import ImmersiveFullscreenNav from "./components/ui/immersive-full-screen-nav";
 import Home from "./components/pages/Home/Home";
-import About from "./components/pages/About/About";
-import BrandingIdentity from "./components/pages/Services/BrandingIdentity/BrandingIdentity";
-import WebDevelopment from "./components/pages/Services/WebDevelopment/WebDevelopment";
-import Contact from "./components/pages/Contact/Contact";
-import logo from "/images/probusstudio-logo.svg";
 import Footer from "./components/pages/Home/Footer/Footer";
-import CaseStudyOne from "./components/pages/CaseStudies/CaseStudyOne/CaseStudyOne";
+
+const About = lazy(() => import("./components/pages/About/About"));
+const BrandingIdentity = lazy(
+  () => import("./components/pages/Services/BrandingIdentity/BrandingIdentity"),
+);
+const WebDevelopment = lazy(
+  () => import("./components/pages/Services/WebDevelopment/WebDevelopment"),
+);
+const Contact = lazy(() => import("./components/pages/Contact/Contact"));
+const CaseStudyOne = lazy(
+  () => import("./components/pages/CaseStudies/CaseStudyOne/CaseStudyOne"),
+);
+
+const logo = "/images/probusstudio-logo.svg";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -29,18 +37,20 @@ function AnimatedRoutes() {
         exit={{ opacity: 0, y: -16 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services/branding" element={<BrandingIdentity />} />
-          <Route
-            path="/services/web-development"
-            element={<WebDevelopment />}
-          />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/case-study" element={<CaseStudyOne />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services/branding" element={<BrandingIdentity />} />
+            <Route
+              path="/services/web-development"
+              element={<WebDevelopment />}
+            />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/case-study" element={<CaseStudyOne />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );

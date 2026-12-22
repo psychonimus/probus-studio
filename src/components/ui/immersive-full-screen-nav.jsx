@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import "./immersive-full-screen-nav.css";
 
@@ -174,6 +175,7 @@ export default function ImmersiveFullscreenNav({
   const closeDuration = settings.closeDuration;
   const clip = CLIPS[settings.clipOrigin] || CLIPS.bottom;
 
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isNavHidden, setIsNavHidden] = useState(false);
@@ -231,6 +233,16 @@ export default function ImmersiveFullscreenNav({
         return next;
       })();
   const images = (content.images || []).slice(0, 2);
+  const handleNavClick = (e, href) => {
+    if (!href) return;
+    if (href.startsWith("/")) {
+      e.preventDefault();
+      close();
+      navigate(href);
+    } else if (href.startsWith("#")) {
+      close();
+    }
+  };
   const serviceLink = links.find(
     (item) => item.label?.toLowerCase() === "services",
   );
@@ -469,6 +481,7 @@ export default function ImmersiveFullscreenNav({
         <a
           className="ifn-brand"
           href={settings.brandHref}
+          onClick={(e) => handleNavClick(e, settings.brandHref)}
           aria-label={
             typeof settings.brand === "string" ? settings.brand : "Home"
           }
@@ -567,7 +580,7 @@ export default function ImmersiveFullscreenNav({
                           className={`ifn-primary-link ${activeLink === index ? "is-hovered" : ""}`}
                           href={link.href}
                           tabIndex={isOpen ? 0 : -1}
-                          onClick={close}
+                          onClick={(e) => handleNavClick(e, link.href)}
                         >
                           <AnimatedLabel
                             text={link.label}
@@ -648,7 +661,7 @@ export default function ImmersiveFullscreenNav({
                       <a
                         key={item.label}
                         href={item.href}
-                        onClick={close}
+                        onClick={(e) => handleNavClick(e, item.href)}
                         tabIndex={isOpen && servicesOpen ? 0 : -1}
                       >
                         <span>{String(index + 1).padStart(2, "0")}</span>
