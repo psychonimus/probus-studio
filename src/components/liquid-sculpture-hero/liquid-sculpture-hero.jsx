@@ -5,13 +5,15 @@ import "./liquid-sculpture-hero.css";
 import { LiquidEngine, clamp, hexToRgb } from "./liquid-engine";
 import RevealText from "../RevealText/RevealText";
 import FilamentText from '../FilamentText/FilamentText'
+import LiquidMetalButton from "../LiquidMetalButton/LiquidMetalButton";
 
 /* ────────────────────────────────────────────────────────────────────
    Public API
    ──────────────────────────────────────────────────────────────────── */
 
 const DEFAULTS = {
-  src: "https://cdn.21st.dev/assets/mirror/ae/ae8c3de9003460e59182e950ccd345f68f27f9d0e4808b64c92c962a4eca7120.webp",
+  // src: "https://cdn.21st.dev/assets/mirror/ae/ae8c3de9003460e59182e950ccd345f68f27f9d0e4808b64c92c962a4eca7120.webp",
+  src: "/assets/images/probus-typo.png",
   darkSrc:
     "https://cdn.21st.dev/assets/mirror/a1/a1fa387b6e417b26a25f317559c87cce4d241c1052c52a2b3bc2966b2aaf9b65.webp",
   mobileSrc:
@@ -160,13 +162,13 @@ export default function SculptureHero(props) {
     accentFont = DEFAULTS.accentFont,
     bodyFont = DEFAULTS.bodyFont,
     loadFonts = true,
-    sculptureScale = 1,
+    sculptureScale = 0.7,
     mobileSculptureScale = 1,
     sculptureX = 0,
     sculptureY = 0,
     interactive = true,
     strength = 1,
-    radius = 220,
+    radius = 150,
     particleDensity = 1,
     particleSpread = 1,
     dotSize = 1,
@@ -180,7 +182,8 @@ export default function SculptureHero(props) {
     speed = 1,
     intro = false,
     height = "100svh",
-    backdropText = "Studio",
+    // backdropText = "Studio",
+    backdropText = "",
     className,
     style,
   } = props;
@@ -354,6 +357,8 @@ export default function SculptureHero(props) {
     const onMq = () => engine?.setOptions({ reducedMotion: mq.matches });
     mq.addEventListener?.("change", onMq);
 
+    let lastClient = null;
+    let pointerActive = false;
     const pos = (e) => {
       const b = root.getBoundingClientRect();
       return [e.clientX - b.left, e.clientY - b.top];
@@ -369,12 +374,21 @@ export default function SculptureHero(props) {
       const [x, y] = pos(e);
       const touch = e.pointerType === "touch";
       if (touch && e.buttons === 0 && e.pressure === 0) return;
+      if (!touch) {
+        lastClient = { x: e.clientX, y: e.clientY };
+        pointerActive = true;
+      }
       engine?.pointer("move", x, y, touch);
       markTouched();
     };
     const onDown = (e) => {
       const [x, y] = pos(e);
-      engine?.pointer("down", x, y, e.pointerType === "touch");
+      const touch = e.pointerType === "touch";
+      if (!touch) {
+        lastClient = { x: e.clientX, y: e.clientY };
+        pointerActive = true;
+      }
+      engine?.pointer("down", x, y, touch);
       markTouched();
     };
     const onUp = (e) => {
@@ -382,14 +396,42 @@ export default function SculptureHero(props) {
       engine?.pointer("up", x, y, e.pointerType === "touch");
     };
     const onLeave = (e) => {
+      pointerActive = false;
       const [x, y] = pos(e);
       engine?.pointer("leave", x, y, e.pointerType === "touch");
+    };
+    const onScroll = () => {
+      if (!pointerActive || !lastClient) return;
+      const b = root.getBoundingClientRect();
+      const inside =
+        lastClient.x >= b.left &&
+        lastClient.x <= b.right &&
+        lastClient.y >= b.top &&
+        lastClient.y <= b.bottom;
+      if (!inside) {
+        pointerActive = false;
+        engine?.pointer("leave", 0, 0, false);
+      } else {
+        engine?.pointer(
+          "move",
+          lastClient.x - b.left,
+          lastClient.y - b.top,
+          false,
+        );
+      }
+    };
+    const onBlur = () => {
+      if (!pointerActive) return;
+      pointerActive = false;
+      engine?.pointer("leave", 0, 0, false);
     };
     root.addEventListener("pointermove", onMove, { passive: true });
     root.addEventListener("pointerdown", onDown, { passive: true });
     root.addEventListener("pointerup", onUp, { passive: true });
     root.addEventListener("pointercancel", onUp, { passive: true });
     root.addEventListener("pointerleave", onLeave, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("blur", onBlur);
 
     return () => {
       ro.disconnect();
@@ -401,6 +443,8 @@ export default function SculptureHero(props) {
       root.removeEventListener("pointerup", onUp);
       root.removeEventListener("pointercancel", onUp);
       root.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("blur", onBlur);
       engine?.destroy();
       engineRef.current = null;
       canvas.remove();
@@ -557,12 +601,13 @@ export default function SculptureHero(props) {
         </div>
         <div className="sh-aside">
           {body ? <p className="sh-body"><FilamentText text={body} /></p> : null}
-          <div className="sh-ctas">
+          <div className="sh-ctas mt-4">
             {primaryCta && primaryCta.label ? (
-              <a className="sh-btn" href={primaryCta.href}>
-                {primaryCta.label}
-                <Arrow />
-              </a>
+              // <a className="sh-btn" href={primaryCta.href}>
+              //   {primaryCta.label}
+              //   <Arrow />
+              // </a>
+              <LiquidMetalButton  label={primaryCta.label} />
             ) : null}
             {secondaryCta && secondaryCta.label ? (
               <a className="sh-txt" href={secondaryCta.href}>

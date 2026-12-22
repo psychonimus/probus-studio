@@ -1,0 +1,299 @@
+/* ========================================
+   Liquid Metal Button
+======================================== */
+
+.liquid-metal-button {
+    --button-width: 170px;
+    --button-height: 46px;
+    --button-radius: 100px;
+    --button-border: 2px;
+    --button-text-color: #666666;
+    --button-surface: linear-gradient(180deg,
+            #202020 0%,
+            #000000 100%);
+
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--button-width);
+    height: var(--button-height);
+
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: var(--button-radius);
+
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    vertical-align: middle;
+    flex-shrink: 0;
+
+    transition:
+        width 0.4s ease,
+        height 0.4s ease,
+        transform 0.3s ease;
+}
+
+/* ========================================
+   Icon Mode
+======================================== */
+
+.liquid-metal-button.liquid-metal-icon {
+    --button-width: 46px;
+}
+
+/* ========================================
+   Metallic Background
+======================================== */
+
+.liquid-metal-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    border-radius: inherit;
+
+    /* Fallback if WebGL is unavailable */
+    background: linear-gradient(135deg,
+            #343434 0%,
+            #c8c8c8 25%,
+            #ffffff 40%,
+            #525252 60%,
+            #bcbcbc 80%,
+            #303030 100%);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.3),
+        0 36px 14px rgba(0, 0, 0, 0.02),
+        0 20px 12px rgba(0, 0, 0, 0.08),
+        0 9px 9px rgba(0, 0, 0, 0.12),
+        0 2px 5px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ========================================
+   Shader Container
+======================================== */
+
+.liquid-metal-shader {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.liquid-metal-shader canvas {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    display: block !important;
+    border-radius: inherit !important;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   Inner Button Surface
+======================================== */
+
+.liquid-metal-surface {
+    position: absolute;
+    inset: var(--button-border);
+    z-index: 2;
+
+    background: var(--button-surface);
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.15s ease;
+}
+
+/* ========================================
+   Button Content
+======================================== */
+
+.liquid-metal-content {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 0 12px;
+    color: #fff;
+    
+    pointer-events: none;
+    user-select: none;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.liquid-metal-label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-metal-button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* ========================================
+   Hover Animation
+======================================== */
+
+.liquid-metal-button:not(:disabled):hover .liquid-metal-background {
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.4),
+        0 12px 6px rgba(0, 0, 0, 0.05),
+        0 8px 5px rgba(0, 0, 0, 0.1),
+        0 4px 4px rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.liquid-metal-button:not(:disabled):hover .liquid-metal-content {
+    color: #b5b5b5;
+}
+
+/* ========================================
+   Press Animation
+======================================== */
+
+.liquid-metal-button:not(:disabled):active .liquid-metal-background {
+    transform: translateY(1px) scale(0.98);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.5),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.liquid-metal-button:not(:disabled):active .liquid-metal-surface {
+    transform: translateY(1px) scale(0.98);
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.liquid-metal-button:not(:disabled):active .liquid-metal-content {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* ========================================
+   Click Ripple
+======================================== */
+
+.liquid-metal-ripple-container {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    overflow: hidden;
+    border-radius: inherit;
+
+    pointer-events: none;
+}
+
+.liquid-metal-ripple {
+    position: absolute;
+
+    top: var(--ripple-y);
+    left: var(--ripple-x);
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+            rgba(255, 255, 255, 0.4) 0%,
+            rgba(255, 255, 255, 0) 70%);
+
+    pointer-events: none;
+
+    animation: liquid-metal-ripple-animation 0.6s ease-out forwards;
+}
+
+@keyframes liquid-metal-ripple-animation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Keyboard Accessibility
+======================================== */
+
+.liquid-metal-button:focus-visible {
+    outline: 2px solid #999999;
+    outline-offset: 5px;
+}
+
+/* ========================================
+   Disabled State
+======================================== */
+
+.liquid-metal-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   Reduced Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .liquid-metal-button,
+    .liquid-metal-background,
+    .liquid-metal-surface,
+    .liquid-metal-content {
+        transition: none;
+    }
+
+    .liquid-metal-ripple {
+        animation-duration: 0.01s;
+    }
+}

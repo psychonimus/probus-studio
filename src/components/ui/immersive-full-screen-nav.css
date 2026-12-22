@@ -57,7 +57,14 @@
     z-index: 1001;
     inset: 0 0 auto;
     color: #151515;
-    transition: background .3s ease, box-shadow .3s ease;
+    transition: transform .42s cubic-bezier(0.16, 1, 0.3, 1), opacity .32s ease, background .3s ease, box-shadow .3s ease;
+    will-change: transform, opacity;
+}
+
+.ifn-header--hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .ifn-header--scrolled {

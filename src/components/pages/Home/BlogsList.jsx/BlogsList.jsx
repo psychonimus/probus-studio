@@ -5,43 +5,43 @@ import FilamentText from "../../../FilamentText/FilamentText";
 const BlogsData = [
   {
     id: "01",
-    badge: "Enterprise Security",
-    image: "/images/cyber-security-light.png",
-    title: "Cybersecurity & ZTNA",
+    badge: "Digital Marketing",
+    image: "/assets/images/blog-1.jpg",
+    title: "Digital Marketing & Brand Growth",
     description:
-      "Pervasive End-to-End Security, Zero Trust Network Access, WAAP, Extended Detection & Response (XDR), and global compliance frameworks.",
+      "Driving measurable business growth through data-driven marketing strategies, targeted campaigns, and meaningful audience engagement.",
   },
   {
     id: "02",
-    badge: "Cloud Engineering",
-    image: "/images/cloud-light.png",
-    title: "Cloud & Hybrid Foundations",
+    badge: "Brand Reputation",
+    image: "/assets/images/blog-2.jpg",
+    title: "Strategic PR & Brand Reputation",
     description:
-      "Seamless workload migration, infrastructure modernization, high-availability enterprise networking, and cost-optimized delivery.",
+      "Building brand credibility through strategic media relations, impactful storytelling, reputation management, and corporate communications.",
   },
   {
     id: "03",
-    badge: "App Development",
-    image: "/images/modular-light.png",
-    title: "Modular Open-Source Stack",
+    badge: "Content Strategy",
+    image: "/assets/images/blog-3.jpg",
+    title: "Social Media & Content Strategy",
     description:
-      "Accelerating modern app engineering via scalable microservices frameworks, IaC automated testing, and containerized deployment.",
+      "Creating compelling digital experiences through engaging content, creative campaigns, community building, and social media strategies.",
   },
   {
     id: "04",
-    badge: "24/7 Operations",
-    image: "/images/operational_continuity-light.png",
-    title: "Operational Continuity",
+    badge: "Brand Storytellings",
+    image: "/assets/images/blog-4.jpg",
+    title: "The Power of Brand Storytelling",
     description:
-      "Next-generation SOC & NOC intelligence centers ensuring zero-downtime resilience and complete product lifecycle management.",
+      "Transforming brand narratives into meaningful connections through authentic storytelling, creative communication, and impactful visual experiences.",
   },
   {
     id: "05",
-    badge: "AI Solutions",
-    image: "/images/ai-and-security-light.png",
-    title: "AI & Security Intelligence",
+    badge: "Performance Marketings",
+    image: "/assets/images/blog-5.jpg",
+    title: "Performance Marketing & ROI",
     description:
-      "End-to-end artificial intelligence strategies, predictive threat intelligence, automated compliance, and intelligent SOC augmentation.",
+      "Maximizing digital investments through targeted advertising, conversion optimization, audience insights, and measurable marketing outcomes.",
   },
 ];
 

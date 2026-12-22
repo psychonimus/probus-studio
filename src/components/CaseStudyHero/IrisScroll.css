@@ -1,0 +1,251 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap");
+
+.iris-scroll {
+  position: relative;
+  width: 100%;
+  height: var(--iris-length, 300svh);
+  background-color: #fff;
+  color: #000;
+  font-family: 'google-sans', 'Geist', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.iris-scroll,
+.iris-scroll * {
+  box-sizing: border-box;
+}
+
+/* Sticky viewport */
+
+.iris-scroll__frame {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Main typography */
+
+.iris-scroll__line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6vw;
+  margin: 0;
+  text-align: center;
+  color: #000;
+  pointer-events: none;
+}
+
+.iris-scroll__line--white {
+  color: #ffffff;
+}
+
+.iris-scroll__text {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  font-weight: var(--iris-weight, 600);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* Circular image placeholder */
+
+.iris-scroll__dot {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  border-radius: 50%;
+  vertical-align: -0.02em;
+}
+
+/* Word entrance animation */
+
+.iris-scroll__word-mask {
+  display: inline-block;
+  padding: 0.08em 0;
+  clip-path: inset(0 -0.5em);
+}
+
+.iris-scroll__word {
+  display: inline-block;
+  animation: iris-scroll-rise 1.1s
+    cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes iris-scroll-rise {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Circular expanding image layer */
+
+.iris-scroll__layer {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at 50% 50%);
+  will-change: clip-path;
+  animation: iris-scroll-pop 0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.55s backwards;
+}
+
+.iris-scroll__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+@keyframes iris-scroll-pop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll indicator */
+
+.iris-scroll__hint {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--iris-ink, #151515);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Final overlay */
+
+.iris-scroll__outro {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iris-scroll__outro[data-arrived="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Overlay content entrance */
+
+.iris-scroll__outro :is(h1, h2, h3, p, a, button) {
+  transform: translateY(32px);
+  opacity: 0;
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iris-scroll__outro[data-arrived="true"]
+  :is(h1, h2, h3, p, a, button) {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.iris-scroll__outro[data-arrived="true"] p {
+  transition-delay: 0.2s;
+}
+
+.iris-scroll__outro[data-arrived="true"]
+  :is(a, button) {
+  transition-delay: 0.32s;
+}
+
+/* Optional default overlay styling */
+
+.iris-scroll__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 5vw;
+  padding-bottom: 7vh;
+  color: #ffffff;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.5),
+    transparent 55%
+  );
+}
+
+.iris-scroll__content h2,
+.iris-scroll__content h3 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.iris-scroll__content p {
+  max-width: 26rem;
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 25px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 767px) {
+  .iris-scroll__text {
+    font-size: clamp(2.2rem, 9vw, 4rem);
+  }
+
+  .iris-scroll__line {
+    padding: 0 5vw;
+  }
+
+  .iris-scroll__content {
+    padding: 24px;
+    padding-bottom: 40px;
+  }
+
+  .iris-scroll__content p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .iris-scroll__word,
+  .iris-scroll__layer {
+    animation: none;
+  }
+
+  .iris-scroll__outro,
+  .iris-scroll__outro * {
+    transition: none !important;
+  }
+}

@@ -306,7 +306,7 @@ export default function Footer() {
             ───────────────────────────────────────────────────────────── */}
         <div className="w-full overflow-hidden flex justify-center py-6 sm:py-10">
           <LiquidWordmark
-            imageSrc="/images/probus-studio.png"
+            imageSrc="/assets/images/probus-typo-2.png"
             alt="Probus Studio"
             className="w-full"
           />

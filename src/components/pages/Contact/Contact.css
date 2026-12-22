@@ -1,0 +1,92 @@
+/* ─────────────────────────────────────────────────────────────
+   PROBUS STUDIO — Contact Page (White Architectural Theme)
+   Awwwards-inspired interactive inquiry & brief builder
+   ───────────────────────────────────────────────────────────── */
+
+.ct-root {
+  position: relative;
+  background-color: #ffffff;
+  color: #090a0f;
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.ct-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(217, 112, 62, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(91, 97, 207, 0.05) 0%, transparent 45%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ct-accent-gradient {
+  background: linear-gradient(135deg, #d9703e 0%, #db2777 50%, #5b61cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ct-serif-italic {
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Minimalist architectural underline input */
+.ct-input-group {
+  position: relative;
+}
+
+.ct-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  padding: 14px 0 12px;
+  font-size: 1rem;
+  color: #090a0f;
+  transition: border-color 0.3s ease;
+}
+
+.ct-input::placeholder {
+  color: #a1a1aa;
+}
+
+.ct-input:focus {
+  outline: none;
+  border-bottom-color: #090a0f;
+}
+
+.ct-input-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #d9703e, #db2777, #5b61cf);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ct-input:focus + .ct-input-line,
+.ct-input-group:focus-within .ct-input-line {
+  transform: scaleX(1);
+}
+
+/* Summary / Studio card */
+.ct-glass-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fafaf9 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.02);
+    
+}

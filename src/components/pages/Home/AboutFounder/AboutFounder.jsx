@@ -1,4 +1,5 @@
 import FilamentText from "../../../FilamentText/FilamentText";
+import LiquidMetalButton from "../../../LiquidMetalButton/LiquidMetalButton";
 
 
 export default function AboutFounder({
@@ -63,12 +64,13 @@ export default function AboutFounder({
               </div>
 
               <div className="mt-8 sm:mt-12">
-                <a
+                {/* <a
                   href={ctaLink}
                   className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-neutral-900 bg-neutral-950 text-white text-xs font-semibold tracking-[0.16em] uppercase hover:bg-neutral-800 hover:scale-[1.02] transition-all duration-300 shadow-sm"
                 >
                   {ctaText}
-                </a>
+                </a> */}
+                <LiquidMetalButton  label={ctaText} />
               </div>
             </div>
           </div>

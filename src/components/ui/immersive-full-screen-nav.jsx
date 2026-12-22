@@ -176,6 +176,7 @@ export default function ImmersiveFullscreenNav({
 
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavHidden, setIsNavHidden] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [activeLink, setActiveLink] = useState(-1);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -186,6 +187,7 @@ export default function ImmersiveFullscreenNav({
   const animationRef = useRef(null);
   const entranceRef = useRef(null);
   const animatingRef = useRef(false);
+  const lastScrollYRef = useRef(0);
   const previousFocusRef = useRef(null);
   const linkRefs = useRef([]);
   const imageRefs = useRef([]);
@@ -299,7 +301,26 @@ export default function ImmersiveFullscreenNav({
     const updateMotion = () => setReducedMotion(motion.matches);
     updateMotion();
     motion.addEventListener?.("change", updateMotion);
-    const updateScroll = () => setIsScrolled(window.scrollY > 12);
+    lastScrollYRef.current = window.scrollY;
+    const updateScroll = () => {
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 12);
+
+      if (currentY <= 12) {
+        setIsNavHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (delta > 6 && currentY > 88) {
+        setIsNavHidden(true);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -6) {
+        setIsNavHidden(false);
+        lastScrollYRef.current = currentY;
+      }
+    };
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
     gsap.set(overlayRef.current, { autoAlpha: 0 });
@@ -443,7 +464,7 @@ export default function ImmersiveFullscreenNav({
       style={cssVars}
     >
       <header
-        className={`ifn-header ${isScrolled && !isOpen ? "ifn-header--scrolled" : ""} ${headerClassName}`}
+        className={`ifn-header ${isScrolled && !isOpen ? "ifn-header--scrolled" : ""} ${isNavHidden && !isOpen ? "ifn-header--hidden" : ""} ${headerClassName}`}
       >
         <a
           className="ifn-brand"

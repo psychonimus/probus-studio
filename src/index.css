@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-info: var(--info);
+}
+
+:root {
+  --info: #2b4fda;
+}
+
+.dark {
+  --info: #3c90ff;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -54,6 +66,16 @@ body {
   text-wrap: balance;
   color: #090a0f;
 }
+.main-heading-2 {
+  font-family: 'google-sans', 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(40px, min(3.2cqw, 8cqh), 104px);
+  line-height: .92;
+  letter-spacing: -.045em;
+  margin: 0;
+  text-wrap: balance;
+  color: #A0429F;
+}
 
 .main-heading-accent {
   font-family: 'Instrument Serif', 'Times New Roman', serif;
@@ -64,7 +86,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent; */
-  color: #db2777;
+  color: #8836A8;
 }
 
 .body-font {
@@ -100,5 +122,8 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+.gradient-button{
+  background: linear-gradient(135deg, #d9703e 0%, #db2777 50%, #5b61cf 100%);
 }
 

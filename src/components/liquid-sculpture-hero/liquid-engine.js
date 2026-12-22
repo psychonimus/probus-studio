@@ -801,8 +801,27 @@ export class LiquidEngine {
 
   setVisible(v) {
     this.visible = v;
-    if (v) this.wake();
-    else this.stop();
+    if (v) {
+      this.wake();
+    } else {
+      // Reset any active hover/wake state before pausing so particles don't
+      // freeze mid-displacement when the hero scrolls out of view.
+      this.presenceTarget = 0;
+      this.presence = 0;
+      this.flowing = 0;
+      this.burst = 0;
+      this.touchRelease = 0;
+      this.mvel.x = 0;
+      this.mvel.y = 0;
+      this.mouse.x = this.prevMouse.x = this.target.x = -9999;
+      this.mouse.y = this.prevMouse.y = this.target.y = -9999;
+      if (this.ready && !this.lost && !this.destroyed) {
+        if (this.flowDirty) this.clearFlow();
+        if (this.stateDirty) this.clearState();
+        this.draw();
+      }
+      this.stop();
+    }
   }
 
   pointer(type, x, y, touch) {

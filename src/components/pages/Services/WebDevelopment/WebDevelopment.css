@@ -1,0 +1,76 @@
+/* ─────────────────────────────────────────────────────────────
+   PROBUS STUDIO — Website Design & Development (White Theme)
+   Consistent with Branding & Identity architectural light theme
+   ───────────────────────────────────────────────────────────── */
+
+.wd-root {
+  position: relative;
+  background-color: #ffffff;
+  color: #090a0f;
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.wd-accent-gradient {
+  background: linear-gradient(135deg, #d9703e 0%, #db2777 50%, #5b61cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wd-serif-italic {
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Kinetic Marquee */
+.wd-marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  background: #fafafa;
+}
+
+.wd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wd-marquee 32s linear infinite;
+}
+
+.wd-marquee-wrap:hover .wd-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes wd-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Floating cursor preview for Case Studies */
+.wd-cursor-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 210px;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  will-change: transform, opacity;
+}
+
+.wd-case-row {
+  transition: background-color 0.3s ease, padding-inline 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wd-case-row:hover {
+  background-color: #fafaf9;
+}
