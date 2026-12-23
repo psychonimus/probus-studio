@@ -196,6 +196,7 @@ export default function SculptureHero(props) {
   const contentRef = React.useRef(null);
   const backdropRef = React.useRef(null);
   const engineRef = React.useRef(null);
+  const loadedImageRef = React.useRef(null);
   const aspectRef = React.useRef(1983 / 793);
   const [isTouch, setIsTouch] = React.useState(false);
 
@@ -319,28 +320,74 @@ export default function SculptureHero(props) {
     engineRef.current?.resize(w, h, rect);
   }, []);
 
-  // engine lifecycle (re-created only when the image changes)
+  // engine lifecycle (re-created only when the image changes or WebGL context is lost)
   React.useEffect(() => {
     const root = rootRef.current;
     const stage = stageRef.current;
     if (!root || !stage) return;
-    // a fresh canvas per engine: a released WebGL context can never be reused
-    const canvas = document.createElement("canvas");
-    canvas.className = "sh-canvas";
-    stage.appendChild(canvas);
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coarse = window.matchMedia("(hover: none), (pointer: coarse)");
     setIsTouch(coarse.matches);
-    let engine = null;
-    const fail = () => {
-      root.dataset.gl = "off";
+
+    let canvas = null;
+    let needsRecreate = false;
+    let webglSupported = true;
+    let destroyed = false;
+
+    const mountEngine = () => {
+      if (destroyed) return;
+      engineRef.current?.destroy();
+      engineRef.current = null;
+      canvas?.remove();
+
+      // a fresh canvas per engine: a released WebGL context can never be reused
+      canvas = document.createElement("canvas");
+      canvas.className = "sh-canvas";
+      stage.appendChild(canvas);
+
+      let mounted = null;
+      const fail = () => {
+        root.dataset.gl = "off";
+        if (mounted?.lost) {
+          needsRecreate = true;
+        }
+      };
+
+      try {
+        mounted = new LiquidEngine(canvas, optsRef.current(mq.matches), fail);
+        engineRef.current = mounted;
+        needsRecreate = false;
+        if (loadedImageRef.current) {
+          mounted.onFirstFrame = () => {
+            if (destroyed) return;
+            root.dataset.gl = "on";
+            delete root.dataset.swap;
+          };
+          mounted.setImage(loadedImageRef.current);
+          relayout();
+        }
+      } catch {
+        webglSupported = false;
+        fail();
+      }
     };
-    try {
-      engine = new LiquidEngine(canvas, optsRef.current(mq.matches), fail);
-      engineRef.current = engine;
-    } catch {
-      fail();
-    }
+
+    const ensureVisible = (inView) => {
+      if (inView) {
+        const cur = engineRef.current;
+        if (
+          webglSupported &&
+          (needsRecreate || !cur || cur.lost || cur.gl?.isContextLost?.())
+        ) {
+          mountEngine();
+        }
+        engineRef.current?.setVisible(true);
+      } else {
+        engineRef.current?.setVisible(false);
+      }
+    };
+
+    mountEngine();
 
     const ro = new ResizeObserver(() => relayout());
     ro.observe(root);
@@ -349,12 +396,16 @@ export default function SculptureHero(props) {
     if (contentRef.current) ro.observe(contentRef.current);
     const io = new IntersectionObserver((entries) => {
       for (const e of entries)
-        engine?.setVisible(e.isIntersecting && !document.hidden);
+        ensureVisible(e.isIntersecting && !document.hidden);
     });
     io.observe(root);
-    const onVis = () => engine?.setVisible(!document.hidden);
+    const onVis = () => {
+      const b = root.getBoundingClientRect();
+      const inView = b.bottom > 0 && b.top < window.innerHeight && !document.hidden;
+      ensureVisible(inView);
+    };
     document.addEventListener("visibilitychange", onVis);
-    const onMq = () => engine?.setOptions({ reducedMotion: mq.matches });
+    const onMq = () => engineRef.current?.setOptions({ reducedMotion: mq.matches });
     mq.addEventListener?.("change", onMq);
 
     let lastClient = null;
@@ -378,7 +429,10 @@ export default function SculptureHero(props) {
         lastClient = { x: e.clientX, y: e.clientY };
         pointerActive = true;
       }
-      engine?.pointer("move", x, y, touch);
+      if (!document.hidden && (needsRecreate || engineRef.current?.lost)) {
+        ensureVisible(true);
+      }
+      engineRef.current?.pointer("move", x, y, touch);
       markTouched();
     };
     const onDown = (e) => {
@@ -388,21 +442,26 @@ export default function SculptureHero(props) {
         lastClient = { x: e.clientX, y: e.clientY };
         pointerActive = true;
       }
-      engine?.pointer("down", x, y, touch);
+      if (!document.hidden && (needsRecreate || engineRef.current?.lost)) {
+        ensureVisible(true);
+      }
+      engineRef.current?.pointer("down", x, y, touch);
       markTouched();
     };
     const onUp = (e) => {
       const [x, y] = pos(e);
-      engine?.pointer("up", x, y, e.pointerType === "touch");
+      engineRef.current?.pointer("up", x, y, e.pointerType === "touch");
     };
     const onLeave = (e) => {
       pointerActive = false;
       const [x, y] = pos(e);
-      engine?.pointer("leave", x, y, e.pointerType === "touch");
+      engineRef.current?.pointer("leave", x, y, e.pointerType === "touch");
     };
     const onScroll = () => {
-      if (!pointerActive || !lastClient) return;
       const b = root.getBoundingClientRect();
+      const inView = b.bottom > 0 && b.top < window.innerHeight && !document.hidden;
+      ensureVisible(inView);
+      if (!pointerActive || !lastClient) return;
       const inside =
         lastClient.x >= b.left &&
         lastClient.x <= b.right &&
@@ -410,9 +469,9 @@ export default function SculptureHero(props) {
         lastClient.y <= b.bottom;
       if (!inside) {
         pointerActive = false;
-        engine?.pointer("leave", 0, 0, false);
+        engineRef.current?.pointer("leave", 0, 0, false);
       } else {
-        engine?.pointer(
+        engineRef.current?.pointer(
           "move",
           lastClient.x - b.left,
           lastClient.y - b.top,
@@ -423,7 +482,7 @@ export default function SculptureHero(props) {
     const onBlur = () => {
       if (!pointerActive) return;
       pointerActive = false;
-      engine?.pointer("leave", 0, 0, false);
+      engineRef.current?.pointer("leave", 0, 0, false);
     };
     root.addEventListener("pointermove", onMove, { passive: true });
     root.addEventListener("pointerdown", onDown, { passive: true });
@@ -434,6 +493,7 @@ export default function SculptureHero(props) {
     window.addEventListener("blur", onBlur);
 
     return () => {
+      destroyed = true;
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
@@ -445,9 +505,9 @@ export default function SculptureHero(props) {
       root.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("blur", onBlur);
-      engine?.destroy();
+      engineRef.current?.destroy();
       engineRef.current = null;
-      canvas.remove();
+      canvas?.remove();
       delete root.dataset.gl;
     };
   }, [relayout]);
@@ -466,17 +526,18 @@ export default function SculptureHero(props) {
     if (swapping) root.dataset.swap = "1";
     image.onload = () => {
       if (cancelled) return;
+      loadedImageRef.current = image;
       aspectRef.current =
         image.naturalWidth / image.naturalHeight || aspectRef.current;
       relayout();
-      if (engine && root.dataset.gl !== "off") {
+      if (engineRef.current && root.dataset.gl !== "off") {
         try {
-          engine.onFirstFrame = () => {
+          engineRef.current.onFirstFrame = () => {
             if (cancelled) return;
             root.dataset.gl = "on";
             delete root.dataset.swap;
           };
-          engine.setImage(image);
+          engineRef.current.setImage(image);
           relayout();
         } catch {
           root.dataset.gl = "off";

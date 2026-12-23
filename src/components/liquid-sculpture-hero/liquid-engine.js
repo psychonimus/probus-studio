@@ -800,6 +800,7 @@ export class LiquidEngine {
   }
 
   setVisible(v) {
+    if (this.visible === v) return;
     this.visible = v;
     if (v) {
       this.wake();
@@ -816,8 +817,8 @@ export class LiquidEngine {
       this.mouse.x = this.prevMouse.x = this.target.x = -9999;
       this.mouse.y = this.prevMouse.y = this.target.y = -9999;
       if (this.ready && !this.lost && !this.destroyed) {
-        if (this.flowDirty) this.clearFlow();
-        if (this.stateDirty) this.clearState();
+        if (this.flowDirty && this.flowFb.length) this.clearFlow();
+        if (this.stateDirty && this.stateFb.length) this.clearState();
         this.draw();
       }
       this.stop();
@@ -832,6 +833,11 @@ export class LiquidEngine {
       else this.presenceTarget = 0;
       this.wake();
       return;
+    }
+    // If the user is actively moving/pressing on the hero, ensure visibility
+    // is active even if IntersectionObserver hasn't fired yet after scrolling back.
+    if (!this.visible && !document.hidden) {
+      this.visible = true;
     }
     if (this.mouse.x < -9000 || type === "down") {
       this.mouse.x = this.prevMouse.x = x;
