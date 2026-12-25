@@ -45,9 +45,9 @@ export default function AboutFounder({
                   </span>
                 </h2> */}
                 <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight main-heading text-neutral-950 leading-[1.12]">
-                  <FilamentText text="Design That" />{" "}
+                  <FilamentText text="Leadership" />{" "}
                   <span className="text-transparent main-heading-accent bg-clip-text bg-gradient-to-r from-amber-600 via-rose-600 to-indigo-600">
-                    <FilamentText text="Inspires" className="main-heading-accent" />
+                    <FilamentText text="Influence" className="main-heading-accent" />
                   </span>
                   
                 </h2>

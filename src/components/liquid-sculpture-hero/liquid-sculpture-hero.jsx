@@ -27,7 +27,7 @@ const DEFAULTS = {
   //   eyebrow: "Independent studio — Est. 2019",
   headline: "Discover The Power Of\nCreative Transformation.",
   headlineAccent: "Creative Transformation.",
-  body: "We help you create everlasting brands and manage online brand reputation that attracts business, Inspire talent and showcase your potential in the most innovative way!",
+  body: "Integrated branding, marketing and communications for the world of B2B.",
   primaryCta: { label: "Start a project", href: "#" },
   secondaryCta: { label: "Selected work", href: "#" },
   // hint: "Move across the form",
@@ -649,13 +649,13 @@ export default function SculptureHero(props) {
           {eyebrow ? <p className="sh-eyebrow">{eyebrow}</p> : null}
           <h1 className="sh-h1">
             <FilamentText
-              text="Discover the power of"
+              text="Complex Businesses, Compelling Brands."
               className="main-heading"
             />
             {" "}
             {/* <span className="main-heading-accent">Creative Transformation</span> */}
             <FilamentText
-              text="Creative Transformation"
+              text="Meaningful Growth."
               className="main-heading-accent"
             />
           </h1>

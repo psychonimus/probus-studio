@@ -41,14 +41,16 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/services/branding" element={<BrandingIdentity />} />
+            <Route path="/expertise/brand-creative" element={<BrandingIdentity />} />
+            {/* <Route path="/expertise/branding" element={<BrandingIdentity />} /> */}
+            
             <Route
-              path="/services/web-development"
+              path="/expertise/digital-experience"
               element={<WebDevelopment />}
             />
             <Route path="/contact" element={<Contact />} />
             <Route path="/case-study" element={<CaseStudyOne />} />
-            <Route path="*" element={<Home />} />
+            {/* <Route path="*" element={<Home />} /> */}
           </Routes>
         </Suspense>
       </motion.div>
@@ -99,33 +101,107 @@ function App() {
             location: "Worldwide",
 
             links: [
-              { label: "Home", href: "/" },
-              { label: "About", href: "/about" },
-              { label: "Studio", href: "#about" },
+              // { label: "Expertise", href: "/expertise" },
+
               {
-                label: "Services",
-                href: "/services",
-                sublinks: [
-                  { label: "Branding & Identity", href: "/services/branding" },
+                label: "Expertise",
+                href: "/expertise",
+                children: [
                   {
-                    label: "Web Design & Development",
-                    href: "/services/web-development",
+                    label: "Brand & Creative",
+                    href: "/expertise/brand-creative",
                   },
                   {
-                    label: "Search Engine Optimization",
-                    href: "/services/seo",
+                    label: "Communications & Influence",
+                    href: "/expertise/communications-influence",
                   },
                   {
-                    label: "Social Media Marketing",
-                    href: "/services/social-media",
+                    label: "Digital & Experience",
+                    href: "/expertise/digital-experience",
                   },
                   {
-                    label: "Performance Marketing",
-                    href: "/services/performance-marketing",
+                    label: "Experiential & Activation",
+                    href: "/expertise/experiential-activation",
+                  },
+                  {
+                    label: "Ecosystem & Engagement",
+                    href: "/expertise/ecosystem-engagement",
+                  },
+                  {
+                    label: "Media & Growth",
+                    href: "/expertise/media-growth",
+                  },
+                  {
+                    label: "Leadership Influence",
+                    href: "/expertise/leadership-influence",
+                  },
+                  {
+                    label: "Business Solutions",
+                    href: "/expertise/business-solutions",
                   },
                 ],
               },
-              { label: "Contact", href: "/contact" },
+              { label: "About", href: "/about" },
+              {
+                label: "Industries",
+                href: "/industries",
+                children: [
+                  {
+                    label: "Engineering & Industrial",
+                    href: "/industries/engineering-industrial",
+                  },
+                  {
+                    label: "Technology & Digital",
+                    href: "/industries/technology-digital",
+                  },
+                  {
+                    label: "Financial & Professional Services",
+                    href: "/industries/financial-professional-services",
+                  },
+                  {
+                    label: "Life Sciences & Specialty Products",
+                    href: "/industries/life-sciences-specialty-products",
+                  },
+                  {
+                    label: "Materials & Consumer Industries",
+                    href: "/industries/materials-consumer-industries",
+                  },
+                  {
+                    label: "Infrastructure & Business Services",
+                    href: "/industries/infrastructure-business-services",
+                  },
+                  
+                ],
+              },
+              { label: "Work", href: "/work", 
+                children: [
+                  { label: "Featured Work", href: "/work/featured-work" },
+                  { label: "Integrated Case Studies", href: "/work/integrated-case-studies" },
+                  { label: "Brand Campaigns", href: "/work/brand-campaigns" },
+                  { label: "Digital Experiences", href: "/work/digital-experiences" },
+                  { label: "Events & Activations", href: "/work/events-activations" },
+                  { label: "Leadership Branding", href: "/work/leadership-branding" },
+                  
+                ]
+               },
+              { label: "Perspectives ", href: "/perspectives",
+                children: [
+                  { label: "The B2B Brief - Blogs", href: "/perspectives/blogs" },
+                  { label: "The Leadership Lens – Magazine interviews, publications", href: "/perspectives/publications" },
+                  { label: "ImpactX Podcasts", href: "/perspectives/podcasts" },
+                  { label: "Probus Playbooks - whitepapers", href: "/perspectives/whitepapers" },
+                  
+                ]
+               },
+              { label: "Inside Probus", href: "/inside-probus",
+                children: [
+                  { label: "Our Story", href: "/inside-probus/about-us" },
+                  { label: "What We Believe", href: "/inside-probus/what-we-believe" },
+                  { label: "Our People", href: "/inside-probus/our-people" },
+                  { label: "Careers", href: "/inside-probus/careers" },
+                ]
+               },
+              { label: "Let's Talk", href: "/contact" },
             ],
 
             images: [

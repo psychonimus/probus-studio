@@ -19,7 +19,7 @@ import {
 import AboutHero from "../../About/AboutHero/AboutHero";
 import "./WebDevelopment.css";
 import StickySections from "../../../StickySections/StickySections";
-
+import IrisScroll from "../../../CaseStudyHero/IrisScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,8 +33,7 @@ const items = [
     image: "/assets/images/ux-card.png",
     backgroundColor: "#e0e0e0",
     textColor: "#ffffff",
-    tags : ["User Flows","IA","Conversion Mapping"],
-    
+    tags: ["User Flows", "IA", "Conversion Mapping"],
   },
   {
     id: 2,
@@ -45,9 +44,9 @@ const items = [
     image: "/assets/images/ui-craft.png",
     backgroundColor: "#e0e0e0",
     textColor: "#ffffff",
-    tags : ["Design Tokens", "Modular Systems", "Responsive Grids"]
+    tags: ["Design Tokens", "Modular Systems", "Responsive Grids"],
   },
-  
+
   {
     id: 3,
     prefix: "The",
@@ -57,8 +56,7 @@ const items = [
     image: "/assets/images/webgl.png",
     backgroundColor: "#e0e0e0",
     textColor: "#ffffff",
-    tags: ["GSAP Animations", "WebGL", "Interactive Storytelling"]
-
+    tags: ["GSAP Animations", "WebGL", "Interactive Storytelling"],
   },
   {
     id: 4,
@@ -69,15 +67,32 @@ const items = [
     image: "/assets/images/cms.png",
     backgroundColor: "#e0e0e0",
     textColor: "#ffffff",
-    tags: ["React/Next.js", "Headless CMS", "Core Web Vitals"]
+    tags: ["React/Next.js", "Headless CMS", "Core Web Vitals"],
   },
-  
 ];
 
 const VIEWPORT_MODES = [
-  { id: "desktop", label: "Desktop", width: "100%", cols: "3-Col Grid", icon: Monitor },
-  { id: "tablet", label: "Tablet", width: "74%", cols: "2-Col Grid", icon: Tablet },
-  { id: "mobile", label: "Mobile", width: "44%", cols: "1-Col Stack", icon: Smartphone },
+  {
+    id: "desktop",
+    label: "Desktop",
+    width: "100%",
+    cols: "3-Col Grid",
+    icon: Monitor,
+  },
+  {
+    id: "tablet",
+    label: "Tablet",
+    width: "74%",
+    cols: "2-Col Grid",
+    icon: Tablet,
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    width: "44%",
+    cols: "1-Col Stack",
+    icon: Smartphone,
+  },
 ];
 
 const VITALS = [
@@ -256,7 +271,7 @@ export default function WebDevelopment() {
   return (
     <div ref={pageRef} className="wd-root">
       {/* ─── 1. ARCHITECTURAL HERO (SHARED DESIGN SYSTEM) ────────────── */}
-      <section className="relative pb-20 sm:pb-28 lg:pb-32 border-b border-neutral-200/80">
+      {/* <section className="relative pb-20 sm:pb-28 lg:pb-32 border-b border-neutral-200/80">
         <AboutHero
           heading="We Engineer Digital"
           headingAccent="Flagships"
@@ -267,7 +282,32 @@ export default function WebDevelopment() {
           image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop"
           video="/assets/images/aboutbg.mp4"
         />
-      </section>
+      </section> */}
+
+      <IrisScroll
+        text="Every big picture starts as one small point."
+        at={6}
+        image={{
+          src: "https://cdn.21st.dev/assets/mirror/56/568de028f92375c3a70e1ec1a3755c218f95e2a7813d5bd5580195da66bebea6.webp",
+          alt: "Dancers moving through orange light",
+        }}
+        length={2}
+        ground="#111111"
+        ink="#f2f2f2"
+        weight={500}
+      >
+        <div className="iris-scroll__content">
+          <h2>We Engineer Digital Flagships</h2>
+
+          <p>
+            From interactive brand experiences to high-converting web
+            applications—we fuse editorial UI craft with clean, From interactive
+            brand experiences to high-converting web applications—we fuse
+            editorial UI craft with clean, 60fps engineering that turns visitors
+            into lifelong advocates.
+          </p>
+        </div>
+      </IrisScroll>
 
       {/* ─── 2. KINETIC MARQUEE STRIP ───────────────────────────────── */}
       <div className="wd-marquee-wrap py-4 select-none">
@@ -292,7 +332,10 @@ export default function WebDevelopment() {
       </div>
 
       {/* ─── 3. INTERACTIVE ENGINEERING & DESIGN LAB ────────────────── */}
-      <section className="py-20 sm:py-28 lg:py-32" style={{background:"#e0e0e0"}}>
+      <section
+        className="py-20 sm:py-28 lg:py-32"
+        style={{ background: "#e0e0e0" }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-reveal max-w-3xl mb-14 sm:mb-20">
             <span className="text-xs font-mono tracking-[0.22em] uppercase text-neutral-400">
@@ -536,7 +579,10 @@ export default function WebDevelopment() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{
+                            duration: 0.3,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
                           className="overflow-hidden"
                         >
                           <p className="pl-10 sm:pl-12 pr-12 pt-3 pb-1 text-sm sm:text-[15px] text-neutral-600 leading-relaxed">

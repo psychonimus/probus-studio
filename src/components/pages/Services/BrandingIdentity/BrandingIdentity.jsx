@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import "./BrandingIdentity.css";
 import AboutHero from "../../About/AboutHero/AboutHero";
+import IrisScroll from "../../../CaseStudyHero/IrisScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -230,7 +231,9 @@ export default function BrandingIdentity() {
   const [hoveredCase, setHoveredCase] = useState(null);
   const [selectedCase, setSelectedCase] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
-  const [typeSampleText, setTypeSampleText] = useState("Creative Transformation");
+  const [typeSampleText, setTypeSampleText] = useState(
+    "Creative Transformation",
+  );
 
   // GSAP entrance & scroll animations
   useEffect(() => {
@@ -334,7 +337,7 @@ export default function BrandingIdentity() {
   return (
     <div ref={pageRef} className="bi-root">
       {/* ─── 1. INTERACTIVE ARCHITECTURAL HERO ───────────────────────── */}
-      <section className="relative pb-20 sm:pb-28 lg:pb-32 border-b border-neutral-200/80">
+      {/* <section className="relative pb-20 sm:pb-28 lg:pb-32 border-b border-neutral-200/80">
         <AboutHero
         heading="We Architect Iconic"
         headingAccent="Brand Systems"
@@ -344,7 +347,32 @@ export default function BrandingIdentity() {
         image="/assets/images/brandingimg.jpg"
         video="/assets/images/brandingbg.mov"
         />
-      </section>
+      </section> */}
+
+      <IrisScroll
+        text="Every big picture starts as one small point."
+        at={6}
+        image={{
+          src: "https://cdn.21st.dev/assets/mirror/56/568de028f92375c3a70e1ec1a3755c218f95e2a7813d5bd5580195da66bebea6.webp",
+          alt: "Dancers moving through orange light",
+        }}
+        length={2}
+        ground="#111111"
+        ink="#f2f2f2"
+        weight={500}
+      >
+        <div className="iris-scroll__content">
+          <h2>We Architect Iconic Brand Systems</h2>
+
+          <p>
+            Beyond logos and color palettes-we engineer cohesive visual
+            languages, verbal identities, and living design systems Beyond logos
+            and color palettes-we engineer cohesive visual languages, verbal
+            identities, and living design systems that turn ambitious companies
+            into unforgettable cultural benchmarks.
+          </p>
+        </div>
+      </IrisScroll>
 
       {/* ─── 2. KINETIC MARQUEE STRIP ───────────────────────────────── */}
       <div className="bi-marquee-wrap py-4 select-none">
@@ -724,7 +752,9 @@ export default function BrandingIdentity() {
 
                       <span
                         className={`w-9 h-9 rounded-full bg-white border border-neutral-200/80 shadow-2xs flex items-center justify-center shrink-0 text-neutral-500 group-hover:border-neutral-300 group-hover:text-neutral-900 transition-all duration-300 ${
-                          isOpen ? "rotate-180 bg-neutral-950 text-white border-neutral-950" : ""
+                          isOpen
+                            ? "rotate-180 bg-neutral-950 text-white border-neutral-950"
+                            : ""
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" />
@@ -737,7 +767,10 @@ export default function BrandingIdentity() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{
+                            duration: 0.3,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
                           className="overflow-hidden"
                         >
                           <p className="pl-10 sm:pl-12 pr-12 pt-3 pb-1 text-sm sm:text-[15px] text-neutral-600 leading-relaxed">

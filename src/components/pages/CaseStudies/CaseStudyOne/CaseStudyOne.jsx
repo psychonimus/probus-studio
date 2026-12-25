@@ -25,9 +25,7 @@ const CaseStudyOne = () => {
         </div>
       </IrisScroll>
 
-      <section className="next-section">
-        <h2>Then the rest of the story.</h2>
-      </section>
+      
     </>
   );
 };

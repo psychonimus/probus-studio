@@ -1,0 +1,63 @@
+/* ─────────────────────────────────────────────────────────────
+   PROBUS STUDIO — Our Point Of View Section (White Theme)
+   Awwwards-inspired interactive editorial manifesto
+   ───────────────────────────────────────────────────────────── */
+
+.pov-root {
+  position: relative;
+  background-color: #ffffff;
+  color: #090a0f;
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.pov-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(217, 112, 62, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(91, 97, 207, 0.05) 0%, transparent 45%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pov-cursor-glow {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(70, 62, 217, 0.09) 0%,
+    rgba(96, 39, 219, 0.05) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pov-pillar-card {
+  position: relative;
+  background: linear-gradient(155deg, #ffffff 0%, #fafaf9 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pov-pillar-card:hover,
+.pov-pillar-card.is-active {
+  transform: translateY(-4px);
+  border-color: rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.09),
+    0 0 28px -10px rgba(217, 112, 62, 0.14);
+}

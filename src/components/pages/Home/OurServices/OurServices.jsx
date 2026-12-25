@@ -6,61 +6,60 @@ import FilamentText from "../../../FilamentText/FilamentText";
 
 const SERVICES_DATA = [
   {
-    id: "building",
-    tag: "Building",
-    title: "Building Industry",
-    subtitle: "RCC Works, MEP Works, Cladding/Facade Works",
-    description:
-      "Mastercrafted luxury residences blending sustainable natural materials with organic cliffside geometry.",
+    id: "Brand & Creative",
+    tag: "Brand & Creative",
+    title: "Brand & Creative ",
+    subtitle: "Visual Identity, Art Direction, Content, Campaign Concepts",
     image:
       "https://images.unsplash.com/photo-1541888946425-d0fbb186156a?q=80&w=1600&auto=format&fit=crop",
     link: "#services-building",
   },
   {
-    id: "mining",
-    tag: "Mining",
-    title: "Mining & Crushing",
+    id: "communication & Influence",
+    tag: "communication & influence",
+    title: "Communications & Influence",
     subtitle:
-      "Extraction, Drilling, Blasting, Crushing Operation Transportation & Material Handling",
-    description:
-      "Harmonious living environments with double-height timber ceilings, indoor foliage, and panoramic ocean vistas.",
+      "Brand Awareness, Reputation, Thought Leadership & Media Relations",
     image:
       "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=1600&auto=format&fit=crop",
     link: "#services-mining",
   },
   {
-    id: "infra",
-    tag: "Infra",
-    title: "Infrastructure",
+    id: "digital & experience",
+    tag: "digital & experience",
+    title: "Digital & Experience",
     subtitle:
-      "Bridge Construction, Roads & Highways Construction, Highrise Building Construction",
-    description:
-      "Cantilevered multi-tiered structural engineering creating resilient, iconic landmark commercial architecture.",
+      "Web design, Development, UI/UX, Animation and Digital Experiences",
     image:
       "https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=1600&auto=format&fit=crop",
     link: "#services-infra",
   },
   {
-    id: "excavation",
-    tag: "Excavation",
-    title: "Excavation",
-    subtitle: "Site Clearing, Grading, Earth Moving, Disposal",
-    description:
-      "Strategic coastal site planning integrating cantilevered terraces with expansive infinity water horizons.",
+    id: "Experiential & Activation",
+    tag: "Experiential & Activation",
+    title: "Experiential & Activation",
+    subtitle: "Campaign Development, On-Ground Activation, Event Design, Storytelling",
     image:
       "https://images.unsplash.com/photo-1504307651554-6691fc9d79c5?q=80&w=1600&auto=format&fit=crop",
     link: "#services-excavation",
   },
   {
-    id: "excavation",
-    tag: "Excavation",
-    title: "Excavation",
-    subtitle: "Site Clearing, Grading, Earth Moving, Disposal",
-    description:
-      "Strategic coastal site planning integrating cantilevered terraces with expansive infinity water horizons.",
+    id: "Ecosystem & Engagement",
+    tag: "Ecosystem & Engagement",
+    title: "Ecosystem & Engagement",
+    subtitle: "Partnerships, Collaborations, Sponsorships, Ecosystem Design",
     image:
       "https://images.unsplash.com/photo-1504307651554-6691fc9d79c5?q=80&w=1600&auto=format&fit=crop",
-    link: "#services-excavation",
+    link: "#services-ecosystem",
+  },
+  {
+    id: "media & growth",
+    tag: "media & growth",
+    title: "Media & Growth",
+    subtitle: "Media Buying, Performance Marketing, SEO, Data Analytics",
+    image:
+      "https://images.unsplash.com/photo-1504307651554-6691fc9d79c5?q=80&w=1600&auto=format&fit=crop",
+    link: "#services-media",
   },
 ];
 
@@ -169,15 +168,15 @@ export default function OurServices() {
         <div className="mb-12 sm:mb-16 text-center max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100/90 border border-neutral-200/90 text-neutral-800 text-xs font-medium tracking-wide uppercase mb-6 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
-            <span>Our Capabilities & Practices</span>
+            <span>OUR EXPERTISE</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight main-heading text-neutral-950 leading-[1.12]">
             <FilamentText
-              text="Engineering The"
+              text="Different Disciplines"
             />
             <span className="text-transparent main-heading-accent bg-clip-text bg-gradient-to-r from-amber-600 via-rose-600 to-indigo-600">
-              <FilamentText text="transformative brands." className="main-heading-accent" />
+              <FilamentText text="One Direction" className="main-heading-accent" />
             </span>
           </h2>
 

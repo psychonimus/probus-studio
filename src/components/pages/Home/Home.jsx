@@ -10,6 +10,7 @@ import TrustedBy from "./TrustedBy/TrustedBy";
 import CleanTestimonial from "./CleanTestimonials/CleanTestimonial";
 import BlogsList from "./BlogsList.jsx/BlogsList";
 import GlassReveal21st from "../../LiquidGlassLogoReveal/LiquidGlassLogoReveal";
+import OurPointOfView from "./OurPointOfView/OurPointOfView";
 import ScrollReveal from "./ScrollReveal/ScrollReveal";
 import scrollRevealData from '../Home/ScrollReveal/scrollRevealData'
 
@@ -74,7 +75,11 @@ const Home = () => {
         )}
       </AnimatePresence>
 
+      
       <SculptureHero />
+
+      <OurPointOfView />
+
 
       {/* <Hero /> */}
       <About />

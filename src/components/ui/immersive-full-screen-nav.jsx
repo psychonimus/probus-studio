@@ -33,27 +33,79 @@ const NAV_CONTENT = {
   tagline: "Independent creative & digital agency",
   location: "Pune, India · Working worldwide",
   email: "hello@example.com", // Replace with your agency email
-  links: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Our Work", href: "/work" },
-    {
-      label: "Services",
-      href: "/services",
-      children: [
-        { label: "Branding & Identity", href: "/services/branding" },
-        { label: "Web Design & Development", href: "/services/web-design" },
-        { label: "SEO & Content Strategy", href: "/services/seo" },
-        { label: "Social Media Marketing", href: "/services/social-media" },
-        {
-          label: "Performance Marketing",
-          href: "/services/performance-marketing",
-        },
-      ],
-    },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
-  ],
+   links: [
+             
+              
+              {
+                label: "Expertise",
+                href: "/expertise",
+                children: [
+                  { label: "Brand & Creative", href: "/expertise/brand-creative" },
+                  {
+                    label: "Communications & Influence",
+                    href: "/expertise/communications-influence",
+                  },
+                  {
+                    label: "Digital & Experience",
+                    href: "/expertise/digital-experience",
+                  },
+                  {
+                    label: "Experiential & Activation",
+                    href: "/expertise/experiential-activation",
+                  },
+                  {
+                    label: "Ecosystem & Engagement",
+                    href: "/expertise/ecosystem-engagement",
+                  },
+                  {
+                    label: "Media & Growth",
+                    href: "/expertise/media-growth",
+                  },
+                  {
+                    label: "Leadership Influence",
+                    href: "/expertise/leadership-influence",
+                  },
+                  {
+                    label: "Business Solutions",
+                    href: "/expertise/business-solutions",
+                  },
+                ],
+              },
+              { label: "About", href: "/about" },
+              { label: "Industries", href: "/industries",
+                children: [
+                  {
+                    label: "Engineering & Industrial",
+                    href: "/industries/engineering-industrial",
+                  },
+                  {
+                    label: "Technology & Digital",
+                    href: "/industries/technology-digital",
+                  },
+                  {
+                    label: "Financial & Professional Services",
+                    href: "/industries/financial-professional-services",
+                  },
+                  {
+                    label: "Life Sciences & Specialty Products",
+                    href: "/industries/life-sciences-specialty-products",
+                  },
+                  {
+                    label: "Materials & Consumer Industries",
+                    href: "/industries/materials-consumer-industries",
+                  },
+                  {
+                    label: "Infrastructure & Business Services",
+                    href: "/industries/infrastructure-business-services",
+                  },
+                  
+                ],
+               },
+              { label: "Work", href: "/work" },
+              { label: "Perspectives ", href: "/perspectives" },
+              { label: "Inside Probus", href: "/inside-probus" },
+              { label: "Contact", href: "/contact" },
+            ],
   images: [
     "https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=85&w=1200&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1634942536790-2533db948f65?q=85&w=1200&auto=format&fit=crop",
@@ -179,7 +231,10 @@ export default function ImmersiveFullscreenNav({
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isNavHidden, setIsNavHidden] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openDropdownIndex, setOpenDropdownIndex] = useState(null);
+  const servicesOpen = openDropdownIndex !== null;
+  const toggleDropdown = (index) =>
+    setOpenDropdownIndex((prev) => (prev === index ? null : index));
   const [activeLink, setActiveLink] = useState(-1);
   const [reducedMotion, setReducedMotion] = useState(false);
   const rootRef = useRef(null);
@@ -199,39 +254,47 @@ export default function ImmersiveFullscreenNav({
 
   // Keep caller-supplied navigation (e.g. Home / About / Studio / Contact),
   // but always add Services before Contact if it hasn't been provided.
-  const suppliedLinks = content.links || [];
-  const defaultServices = NAV_CONTENT.links.find(
-    (item) => item.label === "Services",
-  );
-  const hasServices = suppliedLinks.some(
-    (item) => item.label?.toLowerCase() === "services",
-  );
-  const links = hasServices
+  const suppliedLinks = (content.links || []).filter(Boolean);
+  const isDropdownParent = (item) => {
+    const lbl = item?.label?.trim().toLowerCase();
+    return Boolean(
+      item?.sublinks?.length ||
+        item?.children?.length ||
+        lbl === "expertise" ||
+        lbl === "services",
+    );
+  };
+  const defaultServices = NAV_CONTENT.links.find(isDropdownParent);
+  const hasDropdown = suppliedLinks.some(isDropdownParent);
+  const links = (hasDropdown
     ? suppliedLinks.map((item) =>
-        item.label?.toLowerCase() === "services"
+        isDropdownParent(item)
           ? {
-              ...defaultServices,
+              ...(defaultServices || {}),
               ...item,
               children: item.sublinks?.length
                 ? item.sublinks
                 : item.children?.length
                   ? item.children
-                  : defaultServices.children,
+                  : defaultServices?.children || [],
             }
           : item,
       )
     : (() => {
         const next = [...suppliedLinks];
-        const contactIndex = next.findIndex((item) =>
-          item.label?.toLowerCase().includes("contact"),
-        );
-        next.splice(
-          contactIndex >= 0 ? contactIndex : next.length,
-          0,
-          defaultServices,
-        );
+        if (defaultServices) {
+          const contactIndex = next.findIndex((item) =>
+            item.label?.toLowerCase().includes("contact"),
+          );
+          next.splice(
+            contactIndex >= 0 ? contactIndex : next.length,
+            0,
+            defaultServices,
+          );
+        }
         return next;
-      })();
+      })()
+  ).filter(Boolean);
   const images = (content.images || []).slice(0, 2);
   const handleNavClick = (e, href) => {
     if (!href) return;
@@ -243,13 +306,12 @@ export default function ImmersiveFullscreenNav({
       close();
     }
   };
-  const serviceLink = links.find(
-    (item) => item.label?.toLowerCase() === "services",
-  );
+  const activeDropdownLink =
+    openDropdownIndex !== null ? links[openDropdownIndex] : null;
   const close = () => {
     if (!isOpen || animatingRef.current) return;
     setIsOpen(false);
-    setServicesOpen(false);
+    setOpenDropdownIndex(null);
     setActiveLink(-1);
     entranceRef.current?.kill();
     animationRef.current?.kill();
@@ -286,7 +348,7 @@ export default function ImmersiveFullscreenNav({
     if (isOpen || animatingRef.current) return;
     previousFocusRef.current = document.activeElement;
     setIsOpen(true);
-    setServicesOpen(false);
+    setOpenDropdownIndex(null);
     setActiveLink(-1);
     animationRef.current?.kill();
     const panel = overlayRef.current;
@@ -531,22 +593,15 @@ export default function ImmersiveFullscreenNav({
         style={{ clipPath: clip.start, visibility: "hidden" }}
       >
         <div className="ifn-panel" ref={menuRef}>
-          <div className="ifn-panel-top" ref={titleRef}>
-            <span className="ifn-eyebrow">
-              <span className="ifn-spark" /> {content.agencyName}
-            </span>
-            <p>{content.tagline}</p>
-            <span className="ifn-panel-index">
-              / DIGITAL FIRST · CREATIVE ALWAYS
-            </span>
-          </div>
+          
 
-          <div className="ifn-main">
+          <div className="ifn-main" data-lenis-prevent="true">
             <div className="ifn-nav-column">
-              <p className="ifn-section-label">01 / Explore</p>
+              {/* <p className="ifn-section-label">01 / Explore</p> */}
               <div className="ifn-nav-list">
                 {links.map((link, index) => {
-                  const hasChildren = Boolean(link.children?.length);
+                  const hasChildren = Boolean(link?.children?.length);
+                  const isRowOpen = openDropdownIndex === index;
                   return (
                     <div
                       className="ifn-link-row"
@@ -564,8 +619,8 @@ export default function ImmersiveFullscreenNav({
                         <button
                           type="button"
                           className={`ifn-primary-link ifn-primary-link--button ${activeLink === index ? "is-hovered" : ""}`}
-                          onClick={() => setServicesOpen((value) => !value)}
-                          aria-expanded={servicesOpen}
+                          onClick={() => toggleDropdown(index)}
+                          aria-expanded={isRowOpen}
                           aria-controls="ifn-services-list"
                           tabIndex={isOpen ? 0 : -1}
                         >
@@ -592,14 +647,14 @@ export default function ImmersiveFullscreenNav({
                       {hasChildren ? (
                         <button
                           type="button"
-                          className={`ifn-submenu-toggle ${servicesOpen ? "is-active" : ""}`}
-                          onClick={() => setServicesOpen((value) => !value)}
-                          aria-expanded={servicesOpen}
+                          className={`ifn-submenu-toggle ${isRowOpen ? "is-active" : ""}`}
+                          onClick={() => toggleDropdown(index)}
+                          aria-expanded={isRowOpen}
                           aria-controls="ifn-services-list"
-                          aria-label={`${servicesOpen ? "Collapse" : "Expand"} ${link.label} submenu`}
+                          aria-label={`${isRowOpen ? "Collapse" : "Expand"} ${link.label} submenu`}
                           tabIndex={isOpen ? 0 : -1}
                         >
-                          <span>{servicesOpen ? "−" : "+"}</span>
+                          <span>{isRowOpen ? "−" : "+"}</span>
                         </button>
                       ) : (
                         <span className="ifn-row-arrow">
@@ -617,14 +672,7 @@ export default function ImmersiveFullscreenNav({
             </div>
 
             <aside className="ifn-side-column">
-              <div className="ifn-feature-head">
-                <span className="ifn-section-label">
-                  02 / {servicesOpen ? "What we do" : "Featured perspective"}
-                </span>
-                <span className="ifn-feature-counter">
-                  {servicesOpen ? "05 SERVICES" : "EST. FOR THE NEXT"}
-                </span>
-              </div>
+              
               <div
                 className={`ifn-feature-stage ${servicesOpen ? "ifn-feature-stage--services" : ""}`}
               >
@@ -657,7 +705,7 @@ export default function ImmersiveFullscreenNav({
                     Everything your brand needs to <em>stand out.</em>
                   </p>
                   <div className="ifn-services-list">
-                    {(serviceLink?.children || []).map((item, index) => (
+                    {(activeDropdownLink?.children || []).map((item, index) => (
                       <a
                         key={item.label}
                         href={item.href}
